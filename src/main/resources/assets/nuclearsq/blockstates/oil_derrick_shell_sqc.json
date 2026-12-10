@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:oil_derrick_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:oil_derrick_shell_sqc"
+  }
+ }
+}

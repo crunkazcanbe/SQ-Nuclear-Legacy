@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:pellet_factory_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:pellet_factory_shell_sqc"
+  }
+ }
+}

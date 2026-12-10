@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:radiation_concrete_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:radiation_concrete_sqc"
+  }
+ }
+}

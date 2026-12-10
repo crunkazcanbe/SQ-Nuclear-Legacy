@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:boric_acid_plant_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:boric_acid_plant_shell_sqc"
+  }
+ }
+}

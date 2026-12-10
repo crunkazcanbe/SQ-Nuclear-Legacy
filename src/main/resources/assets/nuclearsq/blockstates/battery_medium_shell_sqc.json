@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:battery_medium_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:battery_medium_shell_sqc"
+  }
+ }
+}

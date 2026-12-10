@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:wind_turbine_small_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:wind_turbine_small_shell_sqc"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "nuclearsq:small_parts_assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "type": "nuclearsq:optional",
+        "items": [
+          "create:andesite_alloy",
+          "minecraft:andesite"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "type": "nuclearsq:optional",
+        "items": [
+          "create:iron_sheet",
+          "minecraft:iron_ingot"
+        ],
+        "tags": [
+          "c:plates/iron"
+        ]
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "nuclearsq:andesite_housing_sqc",
+    "count": 1
+  },
+  "hardcore_counts": [
+    61,
+    15
+  ]
+}

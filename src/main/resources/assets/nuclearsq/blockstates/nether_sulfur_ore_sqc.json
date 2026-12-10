@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:nether_sulfur_ore_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:nether_sulfur_ore_sqc"
+  }
+ }
+}

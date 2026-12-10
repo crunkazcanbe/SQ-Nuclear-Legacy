@@ -1,0 +1,38 @@
+{
+  "type": "nuclearsq:small_parts_assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "nuclearsq:elite_circuit_sqc"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "type": "nuclearsq:optional",
+        "items": [
+          "mekanism:ingot_refined_obsidian",
+          "nuclearsq:refined_obsidian_ingot_sqc"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "nuclearsq:chip_2_sqc"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:netherite_scrap"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "nuclearsq:ultimate_circuit_sqc",
+    "count": 1
+  },
+  "time": 400
+}

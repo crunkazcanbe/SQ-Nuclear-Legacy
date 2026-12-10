@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:heavy_water_plant_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:heavy_water_plant_shell_sqc"
+  }
+ }
+}

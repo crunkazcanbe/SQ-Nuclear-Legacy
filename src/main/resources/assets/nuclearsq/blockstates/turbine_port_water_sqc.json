@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:turbine_port_water_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:turbine_port_water_sqc"
+  }
+ }
+}

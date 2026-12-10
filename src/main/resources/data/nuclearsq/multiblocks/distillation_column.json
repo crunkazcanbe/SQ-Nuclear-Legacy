@@ -1,0 +1,226 @@
+{
+  "id": "distillation_column",
+  "size": [
+    5,
+    18,
+    5
+  ],
+  "controller": [
+    2,
+    0,
+    0
+  ],
+  "anchor": [
+    2,
+    0,
+    0
+  ],
+  "ports": [
+    {
+      "name": "crude_in",
+      "type": "acid",
+      "dir": "in",
+      "cell": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "item_out",
+      "type": "item",
+      "dir": "out",
+      "cell": [
+        2,
+        0,
+        4
+      ]
+    },
+    {
+      "name": "energy_in",
+      "type": "energy",
+      "dir": "in",
+      "cell": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "data",
+      "type": "terminal",
+      "dir": "both",
+      "cell": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "tar_out",
+      "type": "acid",
+      "dir": "out",
+      "cell": [
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "diesel_out",
+      "type": "acid",
+      "dir": "out",
+      "cell": [
+        3,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "naphtha_out",
+      "type": "acid",
+      "dir": "out",
+      "cell": [
+        3,
+        14,
+        2
+      ]
+    }
+  ],
+  "legend": {
+    "@": "nuclearsq:distillation_column_controller_sqc",
+    "R": "nuclearsq:reactor_casing_sqc",
+    "a": "nuclearsq:machine_port_acid_sqc",
+    "i": "nuclearsq:machine_port_item_sqc",
+    "e": "nuclearsq:machine_port_energy_sqc",
+    "t": "nuclearsq:machine_port_terminal_sqc"
+  },
+  "layers": [
+    [
+      " e@t ",
+      "     ",
+      "a R  ",
+      "     ",
+      "  i  "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  Ra ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  Ra ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  Ra ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "  R  ",
+      "     ",
+      "     "
+    ],
+    [
+      "     ",
+      "     ",
+      "     ",
+      "     ",
+      "     "
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:leaching_plant_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:leaching_plant_shell_sqc"
+  }
+ }
+}

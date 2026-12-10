@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:translator_composite_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:translator_composite_sqc"
+  }
+ }
+}

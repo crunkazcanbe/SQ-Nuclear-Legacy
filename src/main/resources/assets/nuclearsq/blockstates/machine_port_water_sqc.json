@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:machine_port_water_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:machine_port_water_sqc"
+  }
+ }
+}

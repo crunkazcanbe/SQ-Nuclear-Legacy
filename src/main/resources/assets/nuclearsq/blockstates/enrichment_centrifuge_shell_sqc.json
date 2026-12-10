@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:enrichment_centrifuge_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:enrichment_centrifuge_shell_sqc"
+  }
+ }
+}

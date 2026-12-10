@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:feedwater_pump_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:feedwater_pump_sqc"
+  }
+ }
+}

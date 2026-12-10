@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:clean_room_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:clean_room_shell_sqc"
+  }
+ }
+}

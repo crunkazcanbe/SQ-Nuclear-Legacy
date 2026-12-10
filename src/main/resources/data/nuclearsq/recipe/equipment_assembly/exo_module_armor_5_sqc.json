@@ -1,0 +1,37 @@
+{
+  "type": "nuclearsq:equipment_assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "nuclearsq:exo_module_armor_4_sqc"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "nuclearsq:chip_3_sqc"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "nuclearsq:control_board_3_sqc"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "type": "nuclearsq:optional",
+        "items": [
+          "mekanism:ultimate_control_circuit",
+          "nuclearsq:ultimate_circuit_sqc"
+        ]
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "nuclearsq:exo_module_armor_5_sqc",
+    "count": 1
+  }
+}

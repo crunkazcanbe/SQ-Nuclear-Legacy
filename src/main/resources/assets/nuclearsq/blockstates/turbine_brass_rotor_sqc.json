@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:turbine_brass_rotor_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:turbine_brass_rotor_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:fluorite_ore_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:fluorite_ore_sqc"
+  }
+ }
+}

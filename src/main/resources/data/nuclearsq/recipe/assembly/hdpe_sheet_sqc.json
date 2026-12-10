@@ -1,0 +1,28 @@
+{
+  "type": "nuclearsq:assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "nuclearsq:enriched_carbon_sqc"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:iron_nugget"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "nuclearsq:hdpe_sheet_sqc",
+    "count": 1
+  },
+  "time": 200
+}

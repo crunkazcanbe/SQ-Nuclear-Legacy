@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:water_treatment_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:water_treatment_shell_sqc"
+  }
+ }
+}

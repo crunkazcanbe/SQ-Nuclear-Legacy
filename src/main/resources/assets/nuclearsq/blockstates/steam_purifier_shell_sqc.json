@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:steam_purifier_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:steam_purifier_shell_sqc"
+  }
+ }
+}

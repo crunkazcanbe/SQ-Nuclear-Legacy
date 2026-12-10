@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:creative_energy_source_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:creative_energy_source_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:compute_cluster_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:compute_cluster_shell_sqc"
+  }
+ }
+}

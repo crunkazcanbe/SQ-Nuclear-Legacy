@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:pressurizer_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:pressurizer_shell_sqc"
+  }
+ }
+}

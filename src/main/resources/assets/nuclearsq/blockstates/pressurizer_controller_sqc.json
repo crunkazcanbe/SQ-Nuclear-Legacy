@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:pressurizer_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:pressurizer_shell_sqc"
+  }
+ }
+}

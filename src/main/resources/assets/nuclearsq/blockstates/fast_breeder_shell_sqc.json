@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:fast_breeder_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:fast_breeder_shell_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:pressure_chamber_reinforced_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:pressure_chamber_reinforced_sqc"
+  }
+ }
+}

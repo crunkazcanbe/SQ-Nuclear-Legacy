@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:lead_glass_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:lead_glass_sqc"
+  }
+ }
+}

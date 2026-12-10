@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:uranium_ore_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:uranium_ore_sqc"
+  }
+ }
+}

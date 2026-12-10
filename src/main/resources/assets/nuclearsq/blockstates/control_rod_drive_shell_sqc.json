@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:control_rod_drive_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:control_rod_drive_shell_sqc"
+  }
+ }
+}

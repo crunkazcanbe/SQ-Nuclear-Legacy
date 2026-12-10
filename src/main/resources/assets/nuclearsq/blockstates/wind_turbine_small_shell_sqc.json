@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:wind_turbine_small_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:wind_turbine_small_shell_sqc"
+  }
+ }
+}

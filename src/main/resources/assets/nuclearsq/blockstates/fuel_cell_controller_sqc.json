@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:fuel_cell_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:fuel_cell_shell_sqc"
+  }
+ }
+}

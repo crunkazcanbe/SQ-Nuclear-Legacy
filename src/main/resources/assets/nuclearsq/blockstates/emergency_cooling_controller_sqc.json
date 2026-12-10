@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:emergency_cooling_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:emergency_cooling_shell_sqc"
+  }
+ }
+}

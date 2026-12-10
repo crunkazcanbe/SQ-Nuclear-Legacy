@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:slag_crusher_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:slag_crusher_shell_sqc"
+  }
+ }
+}

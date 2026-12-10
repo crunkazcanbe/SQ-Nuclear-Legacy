@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:decon_dock_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:decon_dock_shell_sqc"
+  }
+ }
+}

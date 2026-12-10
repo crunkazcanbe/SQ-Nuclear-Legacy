@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:airlock_control_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:airlock_control_sqc"
+  }
+ }
+}

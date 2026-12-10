@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "nuclearsq:rod_gripper_sqc"
+  },
+  "facing=east": {
+   "model": "nuclearsq:rod_gripper_sqc",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "nuclearsq:rod_gripper_sqc",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "nuclearsq:rod_gripper_sqc",
+   "y": 270
+  }
+ }
+}

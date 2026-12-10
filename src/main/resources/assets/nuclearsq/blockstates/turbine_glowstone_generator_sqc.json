@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:turbine_glowstone_generator_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:turbine_glowstone_generator_sqc"
+  }
+ }
+}

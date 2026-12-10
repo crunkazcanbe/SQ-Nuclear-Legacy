@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:zircon_ore_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:zircon_ore_sqc"
+  }
+ }
+}

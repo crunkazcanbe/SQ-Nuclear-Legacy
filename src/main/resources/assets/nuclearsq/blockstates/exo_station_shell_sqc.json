@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:exo_station_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:exo_station_shell_sqc"
+  }
+ }
+}

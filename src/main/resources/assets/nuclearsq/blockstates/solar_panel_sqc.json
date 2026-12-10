@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:solar_panel_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:solar_panel_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:server_rack_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:server_rack_shell_sqc"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:pipe_hardened_sqc"
+  }
+ }
+}

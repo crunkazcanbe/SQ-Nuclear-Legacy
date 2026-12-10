@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:xenon_filter_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:xenon_filter_sqc"
+  }
+ }
+}

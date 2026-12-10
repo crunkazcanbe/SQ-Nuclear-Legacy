@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "core=false": {
+   "model": "nuclearsq:oil_stain_sqc"
+  },
+  "core=true": {
+   "model": "nuclearsq:oil_well_sqc"
+  }
+ }
+}

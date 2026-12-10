@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:borax_ore_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:borax_ore_sqc"
+  }
+ }
+}

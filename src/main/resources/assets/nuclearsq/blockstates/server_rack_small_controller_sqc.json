@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:server_rack_small_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:server_rack_small_shell_sqc"
+  }
+ }
+}

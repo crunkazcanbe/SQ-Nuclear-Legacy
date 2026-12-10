@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:battery_large_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:battery_large_shell_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:electrolyzer_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:electrolyzer_shell_sqc"
+  }
+ }
+}

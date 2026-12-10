@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:steam_generator_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:steam_generator_shell_sqc"
+  }
+ }
+}

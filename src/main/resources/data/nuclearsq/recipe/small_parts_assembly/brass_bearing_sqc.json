@@ -1,0 +1,32 @@
+{
+  "type": "nuclearsq:small_parts_assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "type": "nuclearsq:optional",
+        "items": [
+          "create:brass_ingot",
+          "minecraft:gold_ingot"
+        ],
+        "tags": [
+          "c:ingots/brass"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "nuclearsq:andesite_housing_sqc"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "nuclearsq:brass_bearing_sqc",
+    "count": 1
+  },
+  "hardcore_counts": [
+    30,
+    4
+  ]
+}

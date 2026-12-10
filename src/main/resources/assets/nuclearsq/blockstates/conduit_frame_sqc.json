@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:conduit_frame_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:conduit_frame_sqc"
+  }
+ }
+}

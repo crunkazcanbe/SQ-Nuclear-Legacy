@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:containment_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:containment_shell_sqc"
+  }
+ }
+}

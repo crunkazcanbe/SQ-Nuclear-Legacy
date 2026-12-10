@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:cooling_tower_closed_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:cooling_tower_closed_sqc"
+  }
+ }
+}

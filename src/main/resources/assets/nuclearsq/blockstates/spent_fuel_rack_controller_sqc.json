@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:spent_fuel_rack_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:spent_fuel_rack_shell_sqc"
+  }
+ }
+}

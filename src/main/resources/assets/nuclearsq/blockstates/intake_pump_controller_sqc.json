@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:intake_pump_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:intake_pump_shell_sqc"
+  }
+ }
+}

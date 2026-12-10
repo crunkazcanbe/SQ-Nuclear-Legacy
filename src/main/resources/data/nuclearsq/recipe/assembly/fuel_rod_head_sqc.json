@@ -1,0 +1,34 @@
+{
+  "type": "nuclearsq:assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "nuclearsq:andesite_housing_sqc"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "type": "nuclearsq:optional",
+        "items": [
+          "create:iron_sheet",
+          "minecraft:iron_ingot"
+        ],
+        "tags": [
+          "c:plates/iron"
+        ]
+      },
+      "count": 30
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 61
+    }
+  ],
+  "result": {
+    "id": "nuclearsq:fuel_rod_head_sqc",
+    "count": 1
+  }
+}

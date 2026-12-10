@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:uf6_converter_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:uf6_converter_shell_sqc"
+  }
+ }
+}

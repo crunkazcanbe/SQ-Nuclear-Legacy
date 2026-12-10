@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:reheater_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:reheater_shell_sqc"
+  }
+ }
+}

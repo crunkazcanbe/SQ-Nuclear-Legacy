@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:substation_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:substation_shell_sqc"
+  }
+ }
+}

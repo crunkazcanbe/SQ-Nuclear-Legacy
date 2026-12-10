@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:moderator_obsidian_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:moderator_obsidian_sqc"
+  }
+ }
+}

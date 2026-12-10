@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:high_pressure_injection_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:high_pressure_injection_shell_sqc"
+  }
+ }
+}

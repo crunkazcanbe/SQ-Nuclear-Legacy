@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:waste_repository_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:waste_repository_shell_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:steam_purifier_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:steam_purifier_shell_sqc"
+  }
+ }
+}

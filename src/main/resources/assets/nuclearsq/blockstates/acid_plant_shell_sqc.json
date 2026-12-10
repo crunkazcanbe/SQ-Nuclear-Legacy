@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:acid_plant_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:acid_plant_shell_sqc"
+  }
+ }
+}

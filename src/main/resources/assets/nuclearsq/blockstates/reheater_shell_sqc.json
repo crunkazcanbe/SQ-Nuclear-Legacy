@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:reheater_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:reheater_shell_sqc"
+  }
+ }
+}

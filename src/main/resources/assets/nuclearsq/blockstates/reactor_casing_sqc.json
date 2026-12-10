@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:reactor_casing_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:reactor_casing_sqc"
+  }
+ }
+}

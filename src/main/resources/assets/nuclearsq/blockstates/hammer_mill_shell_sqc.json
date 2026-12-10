@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:hammer_mill_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:hammer_mill_shell_sqc"
+  }
+ }
+}

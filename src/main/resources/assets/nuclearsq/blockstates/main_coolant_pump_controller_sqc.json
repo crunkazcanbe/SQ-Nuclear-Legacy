@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:main_coolant_pump_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:main_coolant_pump_shell_sqc"
+  }
+ }
+}

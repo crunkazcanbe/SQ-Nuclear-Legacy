@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "nuclearsq:login_monitor_sqc"
+  },
+  "facing=west": {
+   "model": "nuclearsq:login_monitor_sqc",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "nuclearsq:login_monitor_sqc",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "nuclearsq:login_monitor_sqc",
+   "y": 270
+  }
+ }
+}

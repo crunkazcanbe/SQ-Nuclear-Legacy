@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:sodium_heat_exchanger_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:sodium_heat_exchanger_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:enrichment_centrifuge_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:enrichment_centrifuge_shell_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:active_cooler_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:active_cooler_sqc"
+  }
+ }
+}

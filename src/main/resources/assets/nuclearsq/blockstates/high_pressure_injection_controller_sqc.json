@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:high_pressure_injection_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:high_pressure_injection_shell_sqc"
+  }
+ }
+}

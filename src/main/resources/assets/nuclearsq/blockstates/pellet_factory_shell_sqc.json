@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:pellet_factory_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:pellet_factory_shell_sqc"
+  }
+ }
+}

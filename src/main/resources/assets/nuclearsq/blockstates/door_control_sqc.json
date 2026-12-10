@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "nuclearsq:door_control_sqc"
+  },
+  "facing=east": {
+   "model": "nuclearsq:door_control_sqc",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "nuclearsq:door_control_sqc",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "nuclearsq:door_control_sqc",
+   "y": 270
+  }
+ }
+}

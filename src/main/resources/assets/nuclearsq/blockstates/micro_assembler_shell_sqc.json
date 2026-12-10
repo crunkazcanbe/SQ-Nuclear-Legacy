@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:micro_assembler_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:micro_assembler_shell_sqc"
+  }
+ }
+}

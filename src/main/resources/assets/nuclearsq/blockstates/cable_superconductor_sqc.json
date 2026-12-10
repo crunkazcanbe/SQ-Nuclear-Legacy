@@ -1,0 +1,7 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:cable_superconductor_sqc"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:coal_generator_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:coal_generator_shell_sqc"
+  }
+ }
+}

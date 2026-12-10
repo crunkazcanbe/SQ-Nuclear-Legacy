@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:recombiner_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:recombiner_sqc"
+  }
+ }
+}

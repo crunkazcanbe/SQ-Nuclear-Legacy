@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:fusion_reactor_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:fusion_reactor_shell_sqc"
+  }
+ }
+}

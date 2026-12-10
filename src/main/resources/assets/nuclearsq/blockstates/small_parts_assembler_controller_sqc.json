@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:small_parts_assembler_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:small_parts_assembler_shell_sqc"
+  }
+ }
+}

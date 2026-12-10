@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:cracker_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:cracker_shell_sqc"
+  }
+ }
+}

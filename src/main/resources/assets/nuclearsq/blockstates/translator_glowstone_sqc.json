@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:translator_glowstone_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:translator_glowstone_sqc"
+  }
+ }
+}

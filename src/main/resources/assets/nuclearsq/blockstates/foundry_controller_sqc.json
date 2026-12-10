@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:foundry_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:foundry_shell_sqc"
+  }
+ }
+}

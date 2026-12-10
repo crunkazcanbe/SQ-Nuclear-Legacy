@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:ion_exchanger_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:ion_exchanger_shell_sqc"
+  }
+ }
+}

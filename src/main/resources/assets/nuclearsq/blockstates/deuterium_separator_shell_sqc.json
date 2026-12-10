@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:deuterium_separator_shell_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:deuterium_separator_shell_sqc"
+  }
+ }
+}

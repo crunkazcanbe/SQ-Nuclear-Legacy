@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:condenser_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:condenser_shell_sqc"
+  }
+ }
+}

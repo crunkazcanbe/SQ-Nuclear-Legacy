@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:radioactive_fallout_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:radioactive_fallout_sqc"
+  }
+ }
+}

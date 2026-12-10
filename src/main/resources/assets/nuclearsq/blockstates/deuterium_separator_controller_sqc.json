@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:deuterium_separator_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:deuterium_separator_shell_sqc"
+  }
+ }
+}

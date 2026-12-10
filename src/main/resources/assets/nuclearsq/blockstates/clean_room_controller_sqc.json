@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:clean_room_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:clean_room_shell_sqc"
+  }
+ }
+}

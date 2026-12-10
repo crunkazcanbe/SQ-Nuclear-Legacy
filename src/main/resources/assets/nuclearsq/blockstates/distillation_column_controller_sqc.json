@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:distillation_column_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:distillation_column_shell_sqc"
+  }
+ }
+}

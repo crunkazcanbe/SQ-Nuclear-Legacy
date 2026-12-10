@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:vent_grille_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:vent_grille_sqc"
+  }
+ }
+}

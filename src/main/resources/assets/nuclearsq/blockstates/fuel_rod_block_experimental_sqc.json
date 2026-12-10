@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "nuclearsq:fuel_rod_block_experimental_sqc"
+  },
+  "inventory": {
+   "model": "nuclearsq:fuel_rod_block_experimental_sqc"
+  }
+ }
+}

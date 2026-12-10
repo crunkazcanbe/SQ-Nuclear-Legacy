@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:ion_exchanger_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:ion_exchanger_shell_sqc"
+  }
+ }
+}

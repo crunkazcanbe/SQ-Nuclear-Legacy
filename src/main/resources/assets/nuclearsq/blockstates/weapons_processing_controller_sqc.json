@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:weapons_processing_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:weapons_processing_shell_sqc"
+  }
+ }
+}

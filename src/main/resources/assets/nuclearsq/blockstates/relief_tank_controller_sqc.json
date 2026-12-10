@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "formed=false": {
+   "model": "nuclearsq:relief_tank_controller_sqc"
+  },
+  "formed=true": {
+   "model": "nuclearsq:relief_tank_shell_sqc"
+  }
+ }
+}

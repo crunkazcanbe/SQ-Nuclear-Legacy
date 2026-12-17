@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
  * SQ Nuclear for Minecraft 1.12.2 - a port of SQ Nuclear by SideQuestChris (MIT, github.com/SideQuestServer/SQ-Nuclear).
  * Same textures, models, GUIs and behaviour; 1.21 APIs are provided by com.sqc.nuclearsq.compat.
  */
-@Mod(modid = NuclearSQ.MODID, name = "SQ Nuclear", version = "0.1.1", dependencies = "required-after:geckolib3")
+@Mod(modid = NuclearSQ.MODID, name = "SQ Nuclear", version = "0.2.0", dependencies = "required-after:geckolib3")
 public class NuclearSQ {
     public static final String MODID = "nuclearsq";
     @Mod.Instance(MODID) public static NuclearSQ INSTANCE;

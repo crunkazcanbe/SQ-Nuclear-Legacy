@@ -90,6 +90,56 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
         return (ConduitBlock) state.getBlock();
     }
 
+    // 0.99.8 pipe filters, one per side (item pipes)
+    private final ItemStack[] filters = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    @SuppressWarnings("unchecked")
+    private final java.util.Set<net.minecraft.item.Item>[] allowed = new java.util.Set[6];
+    private int moved, movedLast;
+    private long movedAt;
+
+    /** amount moved during the last full second (wrench read-out) */
+    public int movedLast() { return world != null && world.getTotalWorldTime() / 20 > movedAt + 1 ? 0 : movedLast; }
+
+    private void count(int n) {
+        long t = world.getTotalWorldTime() / 20;
+        if (t != movedAt) {
+            movedLast = t == movedAt + 1 ? moved : 0;
+            moved = 0;
+            movedAt = t;
+        }
+        moved += n;
+    }
+
+    public ItemStack filter(EnumFacing d) {
+        return filters[d.ordinal()];
+    }
+
+    public ItemStack setFilter(EnumFacing d, ItemStack stack) {
+        ItemStack old = filters[d.ordinal()];
+        filters[d.ordinal()] = stack.isEmpty() ? ItemStack.EMPTY : com.sqc.nuclearsq.compat.Vecs.copyWithCount(stack, 1);
+        allowed[d.ordinal()] = null;
+        markDirty();
+        if (world != null && !world.isRemote) world.notifyBlockUpdate(pos, world.getBlockState(pos), world.getBlockState(pos), 2);
+        return old;
+    }
+
+    public java.util.List<ItemStack> filters() {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        for (ItemStack f : filters) if (!f.isEmpty()) out.add(f);
+        return out;
+    }
+
+    public boolean passes(@Nullable EnumFacing d, ItemStack stack) {
+        if (d == null || filters[d.ordinal()].isEmpty()) return true;
+        java.util.Set<net.minecraft.item.Item> a = allowed[d.ordinal()];
+        if (a == null) {
+            a = new java.util.HashSet<>();
+            for (ItemStack f : PipeFilterItem.list(filters[d.ordinal()])) if (!f.isEmpty()) a.add(f.getItem());
+            allowed[d.ordinal()] = a;
+        }
+        return a.contains(stack.getItem());
+    }
+
     private ConduitBlock block() {
         return block(getBlockState());
     }
@@ -319,7 +369,7 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (stack.isEmpty() || !isItemValid(slot, stack)) return stack;
+            if (stack.isEmpty() || !isItemValid(slot, stack) || !passes(side, stack)) return stack;
             int n = Math.min(stack.getCount(), Math.min(64, stack.getMaxStackSize()) - item.getCount());
             if (n <= 0) return stack;
             if (!simulate) {
@@ -521,6 +571,7 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
         int took = h.fill(out, true);
         if (took > 0) {
             tank.drain(took, true);
+            count(took);
             sentAt[d.ordinal()] = world.getTotalWorldTime();
         }
         return took;
@@ -533,6 +584,7 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
         int took = s.receiveEnergy(Math.min(budget, energy), false);
         if (took > 0) {
             energy -= took;
+            count(took);
             sentAt[d.ordinal()] = world.getTotalWorldTime();
             markDirty();
         }
@@ -543,14 +595,16 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
         pullItems(state);
         int budget = rate();
         int from = itemRecv | itemRecvPrev;
-        for (int pass = 0; pass < 2 && budget > 0 && !item.isEmpty(); pass++) {
+        // filtered sides get first pick (passes 0/1), then open sides (2/3); odd passes feed other pipes
+        for (int pass = 0; pass < 4 && budget > 0 && !item.isEmpty(); pass++) {
             for (int i = 0; i < 6 && budget > 0 && !item.isEmpty(); i++) {
                 EnumFacing d = DIRS[(rot + i) % 6];
-                if (side(d) == ConduitSide.NONE || (from & (1 << d.ordinal())) != 0) continue;
+                if (side(d) == ConduitSide.NONE || side(d) == ConduitSide.PULL || (from & (1 << d.ordinal())) != 0) continue;
+                if (filters[d.ordinal()].isEmpty() == pass < 2 || !passes(d, item)) continue;
                 BlockPos n = pos.offset(d);
                 TileEntity nb = world.getTileEntity(n);
                 boolean conduit = nb instanceof ConduitBlockEntity;
-                if (conduit != (pass == 1)) continue;
+                if (conduit != (pass % 2 == 1)) continue;
                 IItemHandler h = nb instanceof ConduitBlockEntity c ? c.itemSide(d.getOpposite())
                         : com.sqc.nuclearsq.compat.cap.Capabilities.get(world, Capabilities.ItemHandler.BLOCK, n, d.getOpposite());
                 if (h == null) continue;
@@ -560,6 +614,7 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
                     item.shrink(moved);
                     if (item.isEmpty()) item = ItemStack.EMPTY;
                     budget -= moved;
+                    count(moved);
                     sentAt[d.ordinal()] = world.getTotalWorldTime();
                     markDirty();
                 }
@@ -622,6 +677,7 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
         if (flow != 0) tag.setInteger("Flow", flow);
         if (!item.isEmpty()) tag.setTag("Item", com.sqc.nuclearsq.compat.M12.save(item, reg));
         if (framed) tag.setBoolean("Framed", true);
+        for (int i = 0; i < 6; i++) if (!filters[i].isEmpty()) tag.setTag("Filter" + i, filters[i].writeToNBT(new NBTTagCompound()));
         if (camo != null) tag.setTag("Camo", NbtUtils.writeBlockState(camo));
     }
 
@@ -639,6 +695,10 @@ public class ConduitBlockEntity extends com.sqc.nuclearsq.compat.block.SqBlockEn
         full = tag.getBoolean("Full");
         flow = tag.getInteger("Flow");
         framed = tag.getBoolean("Framed");
+        for (int i = 0; i < 6; i++) {
+            filters[i] = tag.hasKey("Filter" + i) ? new ItemStack(tag.getCompoundTag("Filter" + i)) : ItemStack.EMPTY;
+            allowed[i] = null;
+        }
         camo = framed && tag.hasKey("Camo") ? NbtUtils.readBlockState(tag.getCompoundTag("Camo")) : null;
         if (camo != null && camo.getMaterial().equals(net.minecraft.block.material.Material.AIR)) camo = null;
         if ((conn != old || hold != oldHold || full != wasFull || framed != wasFramed || camo != oldCamo) && world != null && world.isRemote) {

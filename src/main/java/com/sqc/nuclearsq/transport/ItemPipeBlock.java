@@ -33,6 +33,8 @@ public class ItemPipeBlock extends ConduitBlock {
 
     @Override
     protected void onRemove(IBlockState state, World world, BlockPos pos, IBlockState newState, boolean moving) {
+        if (!com.sqc.nuclearsq.compat.M12.is(state, newState.getBlock()) && world.getTileEntity(pos) instanceof ConduitBlockEntity fb)
+            for (net.minecraft.item.ItemStack f : fb.filters()) net.minecraft.inventory.InventoryHelper.spawnItemStack(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, f.copy());
         if (!com.sqc.nuclearsq.compat.M12.is(state, newState.getBlock()) && world.getTileEntity(pos) instanceof ConduitBlockEntity be && !be.item().isEmpty()) {
             net.minecraft.inventory.InventoryHelper.spawnItemStack(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, be.item().copy());
             be.clearItem();

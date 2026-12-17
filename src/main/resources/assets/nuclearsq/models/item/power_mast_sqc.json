@@ -1,23 +1,7 @@
 {
   "parent": "nuclearsq:block/power_mast_full_sqc",
   "display": {
-    "gui": {
-      "rotation": [
-        20,
-        225,
-        0
-      ],
-      "translation": [
-        0,
-        -7,
-        0
-      ],
-      "scale": [
-        0.075,
-        0.075,
-        0.075
-      ]
-    },
+    "gui": {"rotation": [20, 225, 0], "translation": [0, -5.57, 0], "scale": [0.0687, 0.0687, 0.0687]},
     "ground": {
       "rotation": [
         0,

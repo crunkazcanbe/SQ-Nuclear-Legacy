@@ -47,8 +47,10 @@ public final class ObjJsonModel implements IModel {
     private static final String OBJ = "neoforge:obj";
 
     private final IModel obj;
+    /** BLOCK_ITEM, or the item json's own "display" (slot-fitted icons, bcicons check 12-10) */
+    private final IModelState items;
 
-    private ObjJsonModel(IModel obj) { this.obj = obj; }
+    private ObjJsonModel(IModel obj, IModelState items) { this.obj = obj; this.items = items; }
 
     @SubscribeEvent
     public static void onRegisterModels(ModelRegistryEvent event) {
@@ -58,10 +60,11 @@ public final class ObjJsonModel implements IModel {
 
     @Override public Collection<ResourceLocation> getDependencies() { return obj.getDependencies(); }
     @Override public Collection<ResourceLocation> getTextures() { return obj.getTextures(); }
-    @Override public IModelState getDefaultState() { return BLOCK_ITEM; }
+    @Override public IModelState getDefaultState() { return items; }
 
     @Override
     public IBakedModel bake(IModelState state, VertexFormat format, Function<ResourceLocation, TextureAtlasSprite> textures) {
+        if (items != BLOCK_ITEM && state == items) return obj.bake(items, format, textures);   // item json display: exactly as written
         return obj.bake(new ModelStateComposition(state, BLOCK_ITEM), format, textures);
     }
 
@@ -77,6 +80,28 @@ public final class ObjJsonModel implements IModel {
         m.put(TransformType.FIRST_PERSON_RIGHT_HAND, t(0, 0, 0, 0, 45, 0, 0.4f));
         m.put(TransformType.FIRST_PERSON_LEFT_HAND, t(0, 0, 0, 0, 225, 0, 0.4f));
         BLOCK_ITEM = new SimpleModelState(ImmutableMap.copyOf(m));
+    }
+
+    /** an item json "display" block (vanilla semantics) on top of the block defaults */
+    static IModelState display(JsonObject d) {
+        Map<TransformType, TRSRTransformation> m = new HashMap<>();
+        for (TransformType tt : TransformType.values()) {
+            if (tt == TransformType.NONE) continue;
+            String k = tt.name().toLowerCase().replace("_person_", "person_").replace("_hand", "hand");   // THIRD_PERSON_RIGHT_HAND -> thirdperson_righthand
+            JsonObject o = d.has(k) ? d.getAsJsonObject(k) : null;
+            if (o == null) { TRSRTransformation def = BLOCK_ITEM.apply(java.util.Optional.of(tt)).orElse(null); if (def != null) m.put(tt, def); continue; }
+            float[] r = v(o, "rotation", 0), tr = v(o, "translation", 0), sc = v(o, "scale", 1);
+            m.put(tt, TRSRTransformation.blockCenterToCorner(TRSRTransformation.from(new net.minecraft.client.renderer.block.model.ItemTransformVec3f(
+                    new org.lwjgl.util.vector.Vector3f(r[0], r[1], r[2]), new org.lwjgl.util.vector.Vector3f(tr[0] / 16f, tr[1] / 16f, tr[2] / 16f),
+                    new org.lwjgl.util.vector.Vector3f(sc[0], sc[1], sc[2])))));
+        }
+        return new SimpleModelState(ImmutableMap.copyOf(m));
+    }
+
+    private static float[] v(JsonObject o, String k, float def) {
+        if (!o.has(k)) return new float[]{def, def, def};
+        com.google.gson.JsonArray a = o.getAsJsonArray(k);
+        return new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()};
     }
 
     private static TRSRTransformation t(float tx, float ty, float tz, float rx, float ry, float rz, float s) {
@@ -144,7 +169,8 @@ public final class ObjJsonModel implements IModel {
                     tex.put("#" + e.getKey(), e.getValue().getAsString());
                 model = model.retexture(tex.build());
             }
-            return new ObjJsonModel(model);
+            JsonObject own = json(rl);
+            return new ObjJsonModel(model, own != j && own.has("display") ? display(own.getAsJsonObject("display")) : BLOCK_ITEM);
         }
     }
 }

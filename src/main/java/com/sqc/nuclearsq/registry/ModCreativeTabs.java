@@ -96,7 +96,7 @@ public final class ModCreativeTabs {
                 count = 0;
                 spacerId = 0;
                 java.util.List<Object> assembly = new java.util.ArrayList<>(java.util.List.of(PROGRESSION_BOOK.get(),
-                        com.sqc.nuclearsq.transport.TransportRegistry.WRENCH.get(),
+                        com.sqc.nuclearsq.transport.TransportRegistry.WRENCH.get(), com.sqc.nuclearsq.transport.TransportRegistry.PIPE_FILTER.get(),
                         kit("small_parts_assembler"), AssemblyRegistry.ASSEMBLER_ITEM.get(), kit("equipment_assembler"), kit("heavy_assembler"),
                         kit("component_assembler"), kit("particle_assembler")));
                 assembly.addAll(com.sqc.nuclearsq.particle.ParticleRegistry.UPGRADES.values().stream().map(d -> (Object) d.get()).collect(java.util.stream.Collectors.toList()));

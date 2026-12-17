@@ -190,6 +190,12 @@ public class ConduitBlock extends com.sqc.nuclearsq.compat.block.SqBlock impleme
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, IBlockState state, World world, BlockPos pos, EntityPlayer player,
                                               EnumHand hand, RayTraceResult hit) {
+        if (stack.getItem() instanceof PipeFilterItem && items()) {
+            if (world.isRemote) return ItemInteractionResult.SUCCESS;
+            if (!WrenchItem.mayUse(world, pos, player) || !(world.getTileEntity(pos) instanceof ConduitBlockEntity fb)) return ItemInteractionResult.FAIL;
+            PipeFilterItem.install(stack, world, fb, clickedSide(state, fb.conn(), pos, hit), player);
+            return ItemInteractionResult.SUCCESS;
+        }
         if (!(stack.getItem() instanceof WrenchItem)) return ConduitFrameBlock.useOnConduit(stack, world, pos, player);
         if (world.isRemote) return ItemInteractionResult.SUCCESS;
         if (!WrenchItem.mayUse(world, pos, player)) return ItemInteractionResult.FAIL;
@@ -210,6 +216,11 @@ public class ConduitBlock extends com.sqc.nuclearsq.compat.block.SqBlock impleme
 
     @Override
     protected EnumActionResult useWithoutItem(IBlockState state, World world, BlockPos pos, EntityPlayer player, RayTraceResult hit) {
+        if (items() && player.isSneaking() && world.getTileEntity(pos) instanceof ConduitBlockEntity fb
+                && !fb.filter(clickedSide(state, fb.conn(), pos, hit)).isEmpty()) {
+            if (!world.isRemote && WrenchItem.mayUse(world, pos, player)) PipeFilterItem.remove(fb, clickedSide(state, fb.conn(), pos, hit), player);
+            return EnumActionResult.SUCCESS;
+        }
         return ConduitFrameBlock.clearCamo(world, pos, player);
     }
 

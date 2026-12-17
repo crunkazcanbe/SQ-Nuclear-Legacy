@@ -25,6 +25,7 @@ public final class NuclearClient {
     /** called once from NuclearSQ client init (1.12 has no screen registration event) */
     public static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(MultiblockRegistry.TURBINE_MENU.get(), TurbineScreen::new);
+        event.register(com.sqc.nuclearsq.registry.HeavyAssemblyRegistry.PIPE_FILTER_MENU.get(), com.sqc.nuclearsq.transport.client.PipeFilterScreen::new);
         event.register(MultiblockRegistry.DEVICE_MENU.get(), (com.sqc.nuclearsq.machine.DeviceMenu m, net.minecraft.entity.player.InventoryPlayer inv,
                 net.minecraft.util.text.ITextComponent title) -> m.kind == com.sqc.nuclearsq.machine.DeviceMenu.ROD_DRIVE
                 ? new com.sqc.nuclearsq.machine.client.RodDriveScreen(m, inv, title)

@@ -30,7 +30,7 @@ public final class FlowArrowClient {
         if (!(mc.player.getHeldItemMainhand().getItem() instanceof WrenchItem) && !(mc.player.getHeldItemOffhand().getItem() instanceof WrenchItem)) return;
         if (!(mc.objectMouseOver instanceof RayTraceResult hit) || hit.typeOfHit != RayTraceResult.Type.BLOCK) return;
         BlockPos pos = hit.getBlockPos();
-        if (!(mc.world.getTileEntity(pos) instanceof ConduitBlockEntity be) || (be.flow() == 0 && !WrenchItem.outline)) return;
+        if (!(mc.world.getTileEntity(pos) instanceof ConduitBlockEntity be) || (be.flow() == 0 && !net.minecraft.client.gui.GuiScreen.isCtrlKeyDown())) return;
         int flow = be.flow();
         Vec3d cam = com.sqc.nuclearsq.compat.render.ClientM12.cameraPos();
         PoseStack ps = new PoseStack();
@@ -40,7 +40,7 @@ public final class FlowArrowClient {
         ps.translate(pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z);
         PoseStack.Pose pose = ps.last();
         Vec3d c = new Vec3d(0.5, 0.5, 0.5);
-        if (WrenchItem.outline) com.sqc.nuclearsq.compat.M12.getShape(mc.world.getBlockState(pos), mc.world, pos).forAllEdges((x1, y1, z1, x2, y2, z2) ->
+        if (net.minecraft.client.gui.GuiScreen.isCtrlKeyDown()) com.sqc.nuclearsq.compat.M12.getShape(mc.world.getBlockState(pos), mc.world, pos).forAllEdges((x1, y1, z1, x2, y2, z2) ->
                 line(lines, pose, new Vec3d(x1, y1, z1), new Vec3d(x2, y2, z2), 0xFFFFFF));
         for (EnumFacing d : EnumFacing.values()) {
             Vec3d face = c.add(com.sqc.nuclearsq.compat.M12.atLowerCornerOf(d.getDirectionVec()).scale(0.5));

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 - 2026-12-16
+
+**SQ Nuclear Legacy 0.2.0 (PREVIEW)** — upstream 0.99.8 pipe coupling.
+
+- Reactor loop machines are now linked by real pipes, like SQ Nuclear 0.99.8: flow read-outs, "not connected" warnings, steam-jet leaks from damaged lines, and the new **Pipe Filter**.
+- The wrench shows a pipe's fluid, amount and flow on the action bar; Ctrl shows the outline of a pipe route.
+- Old saves keep their range link until a pipe route exists, so existing plants keep running.
+- Credits for LithicDev and zakharfsk added.
+
+PREVIEW — expect bugs, please report them in Issues (attach `logs/latest.log`).
+
+**Credits:** SQ Nuclear by SideQuestChris and contributors (MIT). Unofficial port, not made by the original authors. Made with AI (Claude Opus 5.5), directed by Josie.
+
 ## 0.1.1 - 2026-12-09
 
 First public **PREVIEW** of **SQ Nuclear Legacy 0.1.1**: unofficial 1.12.2 port of SQ Nuclear: ores, fuel processing, fission reactors, turbines, radiation.

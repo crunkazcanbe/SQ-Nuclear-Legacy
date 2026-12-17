@@ -110,7 +110,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
     private int target, channel;
     private boolean terminalMode;
     private boolean enabled = true, manual;
-    public static final String[] STATES = {"running", "idle", "no_power", "standby", "no_reactor", "off", "no_shaft", "no_sun", "residue_full", "no_primary", "venting", "low_pressure", "tube_leak", "no_sodium", "no_driver", "sodium_leak", "no_fuel", "no_coolant", "ash_full", "wall_worn", "disrupted", "heating", "plasma", "no_wind"};
+    public static final String[] STATES = {"running", "idle", "no_power", "standby", "no_reactor", "off", "no_shaft", "no_sun", "residue_full", "no_primary", "venting", "low_pressure", "tube_leak", "no_sodium", "no_driver", "sodium_leak", "no_fuel", "no_coolant", "ash_full", "wall_worn", "disrupted", "heating", "plasma", "no_wind", "unconnected"};
     public static final int FUSION_DATA = 16, FUSION_MAX_MK = FusionCore.MAX_MK;
     public static final int[] FUSION_PORTS = {5, 6, 7, 8, 9};
     public static int termRows(BigMachine m) {
@@ -172,9 +172,9 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
                 protected void onContentsChanged() { markDirty(); }
             };
             tanks.put(p.name(), t);
-            portFluids.put(p.name(), p.in() && p.out() ? t : p.in() ? fillOnly(t) : drainOnly(t));
+            portFluids.put(p.name(), p.in() && p.out() ? t : p.in() ? fillOnly(t, p.name()) : drainOnly(t, p.name()));
         }
-        if (machine == BigMachine.FLUID_BUFFER) portFluids.put("fluid_out", drainOnly(tanks.get("fluid_in")));
+        if (machine == BigMachine.FLUID_BUFFER) portFluids.put("fluid_out", drainOnly(tanks.get("fluid_in"), "fluid_out"));
         BigMachine.Energy e = machine.energy;
         energy = e == null ? null : new MachineEnergy(e.capacity(), machine == BigMachine.CONTAINMENT ? Integer.MAX_VALUE : e.maxReceive(), e.maxExtract());
         battery = BigBattery.handles(machine) && energy != null ? new BigBattery(machine, energy, this::setChanged) : null;
@@ -280,27 +280,31 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         };
     }
 
-    private static IFluidHandler fillOnly(FluidTank t) {
+    private IFluidHandler fillOnly(FluidTank t, String port) {
         return new com.sqc.nuclearsq.compat.fluid.SqFluidHandler() {
             @Override public int getTanks() { return 1; }
             @Override public FluidStack getFluidInTank(int i) { return t.getFluid(); }
             @Override public int getTankCapacity(int i) { return t.getCapacity(); }
             @Override public boolean isFluidValid(int i, FluidStack s) { return com.sqc.nuclearsq.compat.M12.isFluidValid(t, s); }
-            @Override public int fill(FluidStack s, boolean a) { return t.fill(s, a); }
+            @Override public int fill(FluidStack s, boolean a) {
+                int n = t.fill(s, a);
+                if (a) moved(port, n);
+                return n;
+            }
             @Override public FluidStack drain(FluidStack s, boolean a) { return null; }
             @Override public FluidStack drain(int n, boolean a) { return null; }
         };
     }
 
-    private static IFluidHandler drainOnly(FluidTank t) {
+    private IFluidHandler drainOnly(FluidTank t, String port) {
         return new com.sqc.nuclearsq.compat.fluid.SqFluidHandler() {
             @Override public int getTanks() { return 1; }
             @Override public FluidStack getFluidInTank(int i) { return t.getFluid(); }
             @Override public int getTankCapacity(int i) { return t.getCapacity(); }
             @Override public boolean isFluidValid(int i, FluidStack s) { return false; }
             @Override public int fill(FluidStack s, boolean a) { return 0; }
-            @Override public FluidStack drain(FluidStack s, boolean a) { return t.drain(s, a); }
-            @Override public FluidStack drain(int n, boolean a) { return t.drain(n, a); }
+            @Override public FluidStack drain(FluidStack s, boolean a) { return took(port, t.drain(s, a), a); }
+            @Override public FluidStack drain(int n, boolean a) { return took(port, t.drain(n, a), a); }
         };
     }
 
@@ -953,6 +957,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         boolean wasHot = core != null && core.hot();
         int wasRot = formedRot, wasRod = rod, wasHeads = rodHeads(), wasCharge = chargeLevel();
         boolean full = ticks++ % 20 == 0;
+        if (full && machine.showsFlow()) flowTick();
         if (full) checkStructure();
         if (full && formed && noMobs()) clearMobs();
         if (full && crafter != null && BigCrafter.usesModules(machine)) scanModules();
@@ -1050,7 +1055,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
                 yield convert("wet_steam_in", rate("wet_steam_in"), "steam_out", (dirty ? ModFluids.CONTAMINATED_STEAM : ModFluids.STEAM).source.get(),
                         rate("steam_out"), rate("wet_steam_in"), "water_out", Fluids.WATER);
             }
-            case STEAM_GENERATOR -> steamGenerator();
+            case STEAM_GENERATOR -> leakSteam(steamGenerator());
             case FAST_BREEDER -> {
                 powered = usePower();
                 if (!powered) yield 0;
@@ -1426,7 +1431,83 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         return l.isEmpty() ? null : l.get(0);
     }
 
+    private java.util.List<BigMachineBlockEntity> loopDrives = java.util.Collections.emptyList();
+    private long loopScan = -LOOP_SCAN_TICKS;
+    /** Plants saved before the 0.99.8 pipe coupling keep their range link until a pipe route is found (migration). */
+    private boolean legacyRange;
+
     private java.util.List<BigMachineBlockEntity> reactors(Predicate<BlockPos> where) {
+        if (world == null || world.isRemote) return rangeReactors(where);
+        long now = world.getTotalWorldTime();
+        if (now - loopScan >= (loopDrives.isEmpty() ? LOOP_RETRY_TICKS : LOOP_SCAN_TICKS) || now < loopScan) {
+            loopScan = now;
+            loopDrives = PrimaryPipes.drives(world, this);
+            if (!loopDrives.isEmpty() && legacyRange) {
+                legacyRange = false;
+                markDirty();
+            }
+        }
+        if (loopDrives.isEmpty() && legacyRange) return rangeReactors(where);
+        java.util.List<BigMachineBlockEntity> l = new java.util.ArrayList<>();
+        for (BigMachineBlockEntity d : loopDrives) if (!d.isInvalid() && d.world == world && d.formed && where.test(com.sqc.nuclearsq.compat.Vecs.containing(d.coreCenter()))) l.add(d);
+        return l;
+    }
+
+    public static final int LOOP_SCAN_TICKS = 20, LOOP_RETRY_TICKS = 5;
+    public static final int LINK_NONE = 0, LINK_OK = 1, LINK_MISSING = 2;
+    private final Map<String, int[]> portFlows = new HashMap<>();
+
+    private FluidStack took(String port, FluidStack s, boolean a) {
+        if (a && s != null) moved(port, s.amount);
+        return s;
+    }
+
+    private void moved(String port, int n) {
+        if (n > 0 && machine.showsFlow()) portFlows.computeIfAbsent(port, k -> new int[3])[0] += n;
+    }
+
+    private void flowTick() {
+        for (BigMachine.Port p : machine.ports) {
+            int[] f = portFlows.computeIfAbsent(p.name(), k -> new int[3]);
+            f[1] = f[0] / 20;
+            f[0] = 0;
+            f[2] = link(p);
+        }
+    }
+
+    public int portFlow(String port) {
+        int[] f = portFlows.get(port);
+        return f == null ? 0 : f[1];
+    }
+
+    public int portLink(String port) {
+        int[] f = portFlows.get(port);
+        return f == null ? LINK_NONE : f[2];
+    }
+
+    private int link(BigMachine.Port p) {
+        if (!formed || !p.kind().isFluid() && p.kind() != BigPortKind.ENERGY) return LINK_NONE;
+        BlockPos at = portPos(p);
+        if (at == null) return LINK_MISSING;
+        for (EnumFacing d : EnumFacing.values()) {
+            BlockPos n = at.offset(d);
+            if (!world.isBlockLoaded(n)) continue;
+            TileEntity be = world.getTileEntity(n);
+            if (be == null || be instanceof BigPortBlockEntity || be instanceof BigMachineBlockEntity) continue;
+            if (be instanceof com.sqc.nuclearsq.transport.ConduitBlockEntity c && c.side(d.getOpposite()) == com.sqc.nuclearsq.transport.ConduitSide.NONE) continue;
+            if (p.kind() == BigPortKind.ENERGY ? com.sqc.nuclearsq.compat.cap.Capabilities.get(world, Capabilities.EnergyStorage.BLOCK, n, d.getOpposite()) != null
+                    : com.sqc.nuclearsq.compat.cap.Capabilities.get(world, Capabilities.FluidHandler.BLOCK, n, d.getOpposite()) != null) return LINK_OK;
+        }
+        return LINK_MISSING;
+    }
+
+    private boolean missingLink() {
+        if (!machine.isReactorLoop() || machine == BigMachine.CONTAINMENT) return false;
+        for (BigMachine.Port p : machine.ports) if (portLink(p.name()) == LINK_MISSING) return true;
+        return false;
+    }
+
+    private java.util.List<BigMachineBlockEntity> rangeReactors(Predicate<BlockPos> where) {
         double range = REACTOR_RANGE + Math.max(machine.w, machine.d) / 2.0
                 + Math.max(BigMachine.CONTROL_ROD_DRIVE.w, BigMachine.CONTROL_ROD_DRIVE.d) / 2.0;
         double hr = BigMachine.CONTAINMENT.w / 2.0 + REACTOR_RANGE + Math.max(machine.w, machine.d) / 2.0;
@@ -1531,7 +1612,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         }
         if (!dry) pumpDryTicks = 0;
         else if (rs.stream().anyMatch(r -> r.vesselWant > 0)) pumpDryTicks = Math.min(PUMP_DRY_TICKS, pumpDryTicks + 1);
-        if (pumpDryTicks < PUMP_DRY_TICKS) for (BigMachineBlockEntity r : rs) r.addPrimaryFlow(rate("primary_in"));
+        if (pumpDryTicks < PUMP_DRY_TICKS) for (BigMachineBlockEntity r : rs) r.addPrimaryFlow(rate("primary_in") / rs.size());
         if (n > 0 || rs.isEmpty()) return Math.max(0, n);
         return dry && com.sqc.nuclearsq.compat.M12.isEmpty(out) ? 0 : rate("primary_in");
     }
@@ -1600,6 +1681,33 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
     }
 
     public boolean tubeLeak() { return breeder != null ? breeder.leak() : tubeLeak; }
+
+    private static final double LEAK_RANGE = 64.0;
+
+    /** 0.99.8: a tube leak blows a steam jet out of the generator shell and hisses. */
+    private int leakSteam(int s) {
+        if (!tubeLeak || ticks % 3 != 0 || !(world instanceof net.minecraft.world.WorldServer)) return s;
+        net.minecraft.world.WorldServer sl = (net.minecraft.world.WorldServer) world;
+        net.minecraft.util.math.Vec3d o = leakOrigin();
+        double a = leakAngle(), load = Math.min(1.0, s / (double) Math.max(1, rate("wet_steam_out")));
+        for (int i = (int) Math.round(1 + 2 * load); i > 0; i--) {
+            double b = a + (sl.rand.nextDouble() - 0.5) * 0.5, v = 0.1 + 0.12 * load + sl.rand.nextDouble() * 0.05, up = 0.02 + sl.rand.nextDouble() * 0.03;
+            for (net.minecraft.entity.player.EntityPlayer pl : sl.playerEntities) {
+                if (pl instanceof net.minecraft.entity.player.EntityPlayerMP mp && pl.getDistanceSq(o.x, o.y, o.z) <= LEAK_RANGE * LEAK_RANGE)
+                    sl.spawnParticle(mp, net.minecraft.util.EnumParticleTypes.CLOUD, true, o.x, o.y, o.z, 0, Math.cos(b) * v, up, Math.sin(b) * v, 1.0);
+            }
+        }
+        if (ticks % 30 == 0) sl.playSound(null, new BlockPos(o), net.minecraft.init.SoundEvents.BLOCK_FIRE_EXTINGUISH, net.minecraft.util.SoundCategory.BLOCKS, 0.4f, 1.6f);
+        return s;
+    }
+
+    private double leakAngle() { return Math.floorMod(pos.hashCode(), 16) * Math.PI / 8; }
+
+    public net.minecraft.util.math.Vec3d leakOrigin() {
+        double a = leakAngle();
+        BlockPos c = structure().world(pos, Math.max(formedRot, 0), machine.w / 2, 3 + Math.floorMod(pos.hashCode() >> 4, 6), machine.d / 2);
+        return new net.minecraft.util.math.Vec3d(c.getX() + 0.5 + Math.cos(a) * 2.55, c.getY() + 0.5, c.getZ() + 0.5 + Math.sin(a) * 2.55);
+    }
 
     public boolean hasWear() { return machine == BigMachine.STEAM_GENERATOR || breeder != null; }
 
@@ -2449,7 +2557,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
             if (t == null || com.sqc.nuclearsq.compat.M12.isEmpty(t)) continue;
             BlockPos pos = portPos(p);
             if (pos == null) continue;
-            int left = machine == BigMachine.CONTAINMENT ? Integer.MAX_VALUE : p.rate();
+            int left = machine == BigMachine.CONTAINMENT || machine == BigMachine.CONTROL_ROD_DRIVE ? Integer.MAX_VALUE : p.rate();
             for (EnumFacing dir : EnumFacing.values()) {
                 if (left <= 0 || com.sqc.nuclearsq.compat.M12.isEmpty(t)) break;
                 BlockPos n = pos.offset(dir);
@@ -2462,6 +2570,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
                 if (took > 0) {
                     t.drain(took, true);
                     left -= took;
+                    moved(p.name(), took);
                 }
             }
         }
@@ -2724,6 +2833,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         if (machine == BigMachine.STEAM_GENERATOR && tubeLeak) return "tube_leak";
         if (machine == BigMachine.STEAM_GENERATOR && com.sqc.nuclearsq.compat.M12.isEmpty(tank("primary_hot_in")) && !running) return "no_primary";
         if (machine == BigMachine.PRESSURIZER && venting) return "venting";
+        if (!running && missingLink()) return "unconnected";
         if ((machine.isPump() || machine == BigMachine.PRESSURIZER) && noReactor) return "no_reactor";
         if (machine == BigMachine.PRESSURIZER && pressure < PRESSURE_LOW) return "low_pressure";
         if (machine == BigMachine.SHAFT_GENERATOR && !running) return "no_shaft";
@@ -2733,6 +2843,18 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
     }
 
     public ITextComponent portLine(BigMachine.Port p) {
+        ITextComponent line = portLineBase(p);
+        int link = machine.showsFlow() ? portLink(p.name()) : LINK_NONE;
+        if (link == LINK_MISSING) {
+            ITextComponent u = new com.sqc.nuclearsq.compat.gui.SqText.Translatable("message.nuclearsq.big.unlinked");
+            u.getStyle().setColor(net.minecraft.util.text.TextFormatting.RED);
+            return com.sqc.nuclearsq.compat.M12.append(line.createCopy(), u);
+        }
+        if (link == LINK_OK && p.kind().isFluid()) return com.sqc.nuclearsq.compat.M12.append(line.createCopy(), new com.sqc.nuclearsq.compat.gui.SqText.Translatable("message.nuclearsq.big.flow", portFlow(p.name())));
+        return line;
+    }
+
+    private ITextComponent portLineBase(BigMachine.Port p) {
         String k = "message.nuclearsq.big.";
         ITextComponent name = new com.sqc.nuclearsq.compat.gui.SqText.Translatable("port.nuclearsq." + machine.id + "." + p.name());
         FluidTank t = tanks.get(p.name());
@@ -2767,6 +2889,8 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         tag.setInteger("channel", channel);
         tag.setBoolean("enabled", enabled);
         tag.setBoolean("manual", manual);
+        tag.setBoolean("pipe_link", true);
+        if (legacyRange) tag.setBoolean("legacy_range", true);
         if (machine == BigMachine.STEAM_GENERATOR) {
             tag.setBoolean("tube_leak", tubeLeak);
             tag.setInteger("wear", wearSec);
@@ -2861,6 +2985,7 @@ public class BigMachineBlockEntity extends com.sqc.nuclearsq.compat.block.SqBloc
         channel = tag.getInteger("channel");
         enabled = !tag.hasKey("enabled") || tag.getBoolean("enabled");
         manual = tag.getBoolean("manual");
+        legacyRange = tag.hasKey("pipe_link") ? tag.getBoolean("legacy_range") : machine.isReactorLoop() && machine != BigMachine.CONTROL_ROD_DRIVE;
         if (fusion != null) fusion.load(tag);
         sepAcc = tag.getInteger("sepAcc");
         pressure = tag.getFloat("pressure");

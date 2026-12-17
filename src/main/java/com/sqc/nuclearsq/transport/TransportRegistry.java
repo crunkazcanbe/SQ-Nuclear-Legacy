@@ -83,6 +83,8 @@ public final class TransportRegistry {
 
     public static final DeferredItem<WrenchItem> WRENCH =
             ITEMS.register("wrench_sqc", () -> new WrenchItem(new com.sqc.nuclearsq.compat.reg.ItemProps().stacksTo(1)));
+    public static final DeferredItem<PipeFilterItem> PIPE_FILTER =
+            ITEMS.register("pipe_filter_sqc", () -> new PipeFilterItem(new com.sqc.nuclearsq.compat.reg.ItemProps().stacksTo(16)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ConduitBlockEntity>> CONDUIT_BE =
             BLOCK_ENTITIES.register("conduit", () -> BlockEntityType.Builder.of(ConduitBlockEntity::new, conduits()).build(null));
